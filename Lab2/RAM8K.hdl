@@ -1,0 +1,47 @@
+
+CHIP RAM8K {
+    IN in[16], load, address[13];
+    OUT out[16];
+
+    PARTS:
+    DMux4Way(in=load, sel=address[11..12],
+        a=g0, b=g1, c=g2, d=g3);
+
+    DMux4Way(in=g0, sel=address[9..10],
+        a=l0, b=l1, c=l2, d=l3);
+    DMux4Way(in=g1, sel=address[9..10],
+        a=l4, b=l5, c=l6, d=l7);
+    DMux4Way(in=g2, sel=address[9..10],
+        a=l8, b=l9, c=l10, d=l11);
+    DMux4Way(in=g3, sel=address[9..10],
+        a=l12, b=l13, c=l14, d=l15);
+
+    RAM512(in=in, load=l0, address=address[0..8], out=r0);
+    RAM512(in=in, load=l1, address=address[0..8], out=r1);
+    RAM512(in=in, load=l2, address=address[0..8], out=r2);
+    RAM512(in=in, load=l3, address=address[0..8], out=r3);
+    RAM512(in=in, load=l4, address=address[0..8], out=r4);
+    RAM512(in=in, load=l5, address=address[0..8], out=r5);
+    RAM512(in=in, load=l6, address=address[0..8], out=r6);
+    RAM512(in=in, load=l7, address=address[0..8], out=r7);
+    RAM512(in=in, load=l8, address=address[0..8], out=r8);
+    RAM512(in=in, load=l9, address=address[0..8], out=r9);
+    RAM512(in=in, load=l10, address=address[0..8], out=r10);
+    RAM512(in=in, load=l11, address=address[0..8], out=r11);
+    RAM512(in=in, load=l12, address=address[0..8], out=r12);
+    RAM512(in=in, load=l13, address=address[0..8], out=r13);
+    RAM512(in=in, load=l14, address=address[0..8], out=r14);
+    RAM512(in=in, load=l15, address=address[0..8], out=r15);
+
+    Mux4Way16(a=r0, b=r1, c=r2, d=r3,
+        sel=address[9..10], out=m0);
+    Mux4Way16(a=r4, b=r5, c=r6, d=r7,
+        sel=address[9..10], out=m1);
+    Mux4Way16(a=r8, b=r9, c=r10, d=r11,
+        sel=address[9..10], out=m2);
+    Mux4Way16(a=r12, b=r13, c=r14, d=r15,
+        sel=address[9..10], out=m3);
+
+    Mux4Way16(a=m0, b=m1, c=m2, d=m3,
+        sel=address[11..12], out=out);
+}

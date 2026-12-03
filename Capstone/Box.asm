@@ -38,7 +38,7 @@
 (START_DRAW)
 
     // SCREEN + (32 * 88) = 19200
-    @19200
+    @16428
     D=A
     @addr
     M=D
